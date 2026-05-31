@@ -1,8 +1,16 @@
 @import "tailwindcss";
 
+/* Tailwind v4: make `dark:` respond to the `.dark` class (manual toggle). */
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
   --background: #ffffff;
   --foreground: #171717;
+}
+
+:root.dark {
+  --background: #0a0a0a;
+  --foreground: #ededed;
 }
 
 @theme inline {
@@ -16,11 +24,12 @@
     "Liberation Mono", "Courier New", monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  color-scheme: light;
+}
+
+html.dark {
+  color-scheme: dark;
 }
 
 body {
@@ -46,9 +55,11 @@ body {
   0% {
     transform: translateY(100%);
   }
+
   70% {
     transform: translateY(40%);
   }
+
   100% {
     transform: translateY(45%);
   }
@@ -59,9 +70,11 @@ body {
     transform: translateY(0);
     opacity: 0;
   }
+
   25% {
     opacity: 0.9;
   }
+
   100% {
     transform: translateY(-3.5rem);
     opacity: 0;
@@ -98,6 +111,7 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   .water-fill,
   .water-bubble {
     animation: none;

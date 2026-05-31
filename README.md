@@ -15,6 +15,8 @@ Edit **one file**:
 - `src/lib/giftContent.ts`
 	- Set `FROM_NAME` (you)
 	- Set `TO_NAME` (Maria)
+	- Set `CONCERT_ARTIST` (e.g. THE URS)
+	- Edit `NICKNAMES` (your inside names for her)
 	- Add/replace jokes, memories, and notes
 
 ## Run locally

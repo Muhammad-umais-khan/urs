@@ -8,6 +8,8 @@ Open `src/lib/giftContent.ts` and personalize:
 
 - `FROM_NAME` — your name
 - `TO_NAME` — Maria
+- `CONCERT_ARTIST` — the artist for tonight (currently THE URS)
+- `NICKNAMES` — your inside nicknames for her
 - `boredItems` — mix of jokes + sweet memories
 - `missYouNotes` — short, sincere notes (best when they sound like *you*)
 
