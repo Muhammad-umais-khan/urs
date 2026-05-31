@@ -1,0 +1,105 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  /* These are provided by next/font via CSS variables on <html>. */
+  --font-sans: var(--font-nunito);
+  --font-display: var(--font-fraunces);
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+    "Liberation Mono", "Courier New", monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+}
+
+html,
+body {
+  height: 100%;
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.font-display {
+  font-family: var(--font-display), var(--font-sans);
+}
+
+@keyframes water-rise {
+  0% {
+    transform: translateY(100%);
+  }
+  70% {
+    transform: translateY(40%);
+  }
+  100% {
+    transform: translateY(45%);
+  }
+}
+
+@keyframes bubble-float {
+  0% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateY(-3.5rem);
+    opacity: 0;
+  }
+}
+
+.water-fill {
+  animation: water-rise 1.6s cubic-bezier(0.2, 0.9, 0.2, 1) forwards;
+}
+
+.water-bubble {
+  height: 0.6rem;
+  width: 0.6rem;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.55);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.25) inset;
+  animation: bubble-float 1.9s ease-in infinite;
+}
+
+.water-bubble-2 {
+  height: 0.45rem;
+  width: 0.45rem;
+  opacity: 0.85;
+  animation-duration: 2.2s;
+  animation-delay: 0.15s;
+}
+
+.water-bubble-3 {
+  height: 0.35rem;
+  width: 0.35rem;
+  opacity: 0.75;
+  animation-duration: 1.6s;
+  animation-delay: 0.05s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .water-fill,
+  .water-bubble {
+    animation: none;
+  }
+}
